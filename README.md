@@ -6,7 +6,7 @@ macOS 財報分析、季節性研究與量化策略回測工具。此倉庫僅�
 
 [查看公開版本（Releases）](https://github.com/qazwsx351789/quantlab-releases/releases)
 
-如果頁面沒有列出版本，代表尚無公開安裝檔。請勿使用 Code → Download ZIP，該檔案只包含此倉庫的文件。
+[下載 v2.1.5 · Apple Silicon](https://github.com/qazwsx351789/quantlab-releases/releases/download/v2.1.5/QuantLab-Mac-arm64.zip) · 測試版僅有臨時簽章，未經 Apple 公證。請勿使用 Code → Download ZIP，請直接選取 Releases 裡的安裝包。
 
 1. 確認使用 Apple Silicon Mac（M1 或更新晶片），系統為 macOS 14 或更新版本。
 2. 在 Releases 的 Assets 選擇 `QuantLab-Mac-arm64.zip`。請先閱讀當版簽章與公證狀態，可使用同版本的 `SHA256SUMS.txt` 核對檔案。

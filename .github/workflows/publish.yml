@@ -1,0 +1,37 @@
+name: Publish verified Mac build
+on:
+  push:
+    branches: [main]
+    paths: ['dist/QuantLab-Mac-arm64.zip', 'dist/SHA256SUMS.txt', 'dist/version.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: macos-15
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate release
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          tag=$(cat version.txt)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          zip=QuantLab-Mac-arm64.zip
+          test "$(shasum -a 256 "$zip")" = "$(cat SHA256SUMS.txt)"
+          ditto -x -k "$zip" "$RUNNER_TEMP/check"
+          app="$RUNNER_TEMP/check/QuantLab.app"
+          codesign --verify --deep --strict "$app"
+          lipo "$app/Contents/MacOS/QuantLab" -verify_arch arm64
+          test "v$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "$tag"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+      - name: Publish ZIP and checksum
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" QuantLab-Mac-arm64.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "QuantLab × FinLens $TAG" --notes "台股策略研究室 · 30 種策略訊號由 Mac 原生引擎計算。Apple Silicon、macOS 14 以上。首次使用需網路。測試版採臨時簽章，未經 Apple 公證。更新通知後請手動下載取代舊版。" --latest
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets,url --jq '.url, (.assets[] | [.name,.state,.size,.browserDownloadUrl] | @tsv)'
