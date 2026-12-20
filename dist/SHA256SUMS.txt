@@ -1,1 +1,1 @@
-87d4d8544a811466e380ba3ccd140285ad4b513c1ed5b494d44356d760d0f54e  QuantLab-Mac-arm64.zip
+16e73cce2a282a3a4355d24f7fc26da54a6730097d3c9fcc6a325ba1d3dbcf2b  QuantLab-Mac-arm64.zip
