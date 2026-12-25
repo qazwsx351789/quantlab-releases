@@ -6,7 +6,7 @@ macOS 財報分析、季節性研究與量化策略回測工具。此倉庫僅�
 
 [查看公開版本（Releases）](https://github.com/qazwsx351789/quantlab-releases/releases)
 
-[下載 v2.1.9 · Apple Silicon](https://github.com/qazwsx351789/quantlab-releases/releases/download/v2.1.9/QuantLab-Mac-arm64.zip) · 測試版僅有臨時簽章，未經 Apple 公證。請勿使用 Code → Download ZIP，請直接選取 Releases 裡的安裝包。
+[下載 v2.1.10 · Apple Silicon](https://github.com/qazwsx351789/quantlab-releases/releases/download/v2.1.10/QuantLab-Mac-arm64.zip) · 測試版僅有臨時簽章，未經 Apple 公證。請勿使用 Code → Download ZIP，請直接選取 Releases 裡的安裝包。
 
 1. 確認使用 Apple Silicon Mac（M1 或更新晶片），系統為 macOS 14 或更新版本。
 2. 在 Releases 的 Assets 選擇 `QuantLab-Mac-arm64.zip`。請先閱讀當版簽章與公證狀態，可使用同版本的 `SHA256SUMS.txt` 核對檔案。
@@ -31,3 +31,6 @@ macOS 財報分析、季節性研究與量化策略回測工具。此倉庫僅�
 
 ## v2.1.9 動態週期
 在「動態週期」選擇股票與期間，設定回看窗與決策頻率，執行逐步回測。收盤後計算、下一交易日開盤模擬，支援逐年對照買進持有、匯出訊號和成交明細。未模擬流動性限制；原價未計股利與分割，還原或修訂行情可能包含事後資訊。
+
+## v2.1.10 趨勢＋週期雙引擎
+在「動態週期」設定短長均線，執行逐步回測。多頭跟隨趨勢、盤整跟隨純週期、空頭空手。可比較雙引擎、純週期與買進持有的報酬及回撤，並匯出決策與交易紀錄。狀態以個股判定，僅供研究。
